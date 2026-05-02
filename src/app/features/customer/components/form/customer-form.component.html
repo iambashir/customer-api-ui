@@ -1,0 +1,84 @@
+<div class="container">
+  <div class="card shadow">
+    <div class="card-header bg-{{isEdit ? 'warning' : 'success'}} text-white">
+      <h4 class="mb-0">{{ isEdit ? 'Edit' : 'Create' }} Customer</h4>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" *ngIf="!loading; else loader">
+        <div class="row g-3">
+          <!-- FullName -->
+          <div class="col-md-6">
+            <label class="form-label">Full Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" formControlName="fullName">
+            <div class="text-danger small" *ngIf="form.get('fullName')?.errors?.['required'] && form.get('fullName')?.touched">Full name is required</div>
+          </div>
+          <!-- Email -->
+          <div class="col-md-6">
+            <label class="form-label">Email <span class="text-danger">*</span></label>
+            <input type="email" class="form-control" formControlName="email">
+            <div class="text-danger small" *ngIf="form.get('email')?.errors?.['email'] && form.get('email')?.touched">Invalid email</div>
+          </div>
+          <!-- Phone -->
+          <div class="col-md-6">
+            <label class="form-label">Phone Number <span class="text-danger">*</span></label>
+            <input type="tel" class="form-control" formControlName="phoneNumber">
+          </div>
+          <!-- BirthDate -->
+          <div class="col-md-6">
+            <label class="form-label">Birth Date <span class="text-danger">*</span></label>
+            <input type="date" class="form-control" formControlName="birthDate">
+          </div>
+          <!-- Salary -->
+          <div class="col-md-6">
+            <label class="form-label">Salary <span class="text-danger">*</span></label>
+            <input type="number" class="form-control" formControlName="salary">
+          </div>
+          <!-- Marital Status -->
+          <div class="col-md-6">
+            <label class="form-label">Marital Status</label>
+            <div class="form-check mt-2">
+              <input type="checkbox" class="form-check-input" formControlName="maritalStatus" id="maritalStatus">
+              <label class="form-check-label" for="maritalStatus">Married</label>
+            </div>
+          </div>
+          <!-- Gender -->
+          <div class="col-md-6">
+            <label class="form-label">Gender <span class="text-danger">*</span></label>
+            <select class="form-select" formControlName="gender">
+              <option value="">Select gender...</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <!-- City -->
+          <div class="col-md-6">
+            <label class="form-label">City <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" formControlName="city">
+          </div>
+          <!-- ZipCode -->
+          <div class="col-md-6">
+            <label class="form-label">Zip Code <span class="text-danger">*</span></label>
+            <input type="number" class="form-control" formControlName="zipCode">
+          </div>
+          <!-- Address -->
+          <div class="col-12">
+            <label class="form-label">Address <span class="text-danger">*</span></label>
+            <textarea class="form-control" rows="3" formControlName="address"></textarea>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <button type="submit" class="btn btn-success me-2" [disabled]="submitting">
+            {{ submitting ? 'Saving...' : (isEdit ? 'Update' : 'Create') }}
+          </button>
+          <a routerLink="/customer" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+
+      <ng-template #loader>
+        <div class="text-center py-5"><div class="spinner-border"></div></div>
+      </ng-template>
+    </div>
+  </div>
+</div>

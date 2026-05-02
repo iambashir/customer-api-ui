@@ -1,0 +1,52 @@
+<div class="container">
+  <div class="card shadow">
+  <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+    <h3 class="mb-0">Customers</h3>
+    <div>
+      <a routerLink="/customer/create" class="btn btn-light btn-sm me-2">+ New Customer</a>
+      <button class="btn btn-danger btn-sm" (click)="deleteAll()">Delete All</button>
+    </div>
+  </div>
+  <div class="card-body">
+    <div *ngIf="loading" class="text-center py-4">
+      <div class="spinner-border text-primary" role="status"></div>
+    </div>
+
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+    <div class="table-responsive" *ngIf="!loading">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Birth Date</th>
+            <th>Salary</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of customers">
+            <td>{{ c.id }}</td>
+            <td>{{ c.fullName }}</td>
+            <td>{{ c.email }}</td>
+            <td>{{ c.phoneNumber }}</td>
+            <td>{{ c.birthDate | date:'mediumDate' }}</td>
+            <td>{{ c.salary | currency }}</td>
+            <td>
+              <a routerLink="/customer/{{c.id}}" class="btn btn-info btn-sm me-1">View</a>
+              <a routerLink="/customer/edit/{{c.id}}" class="btn btn-warning btn-sm me-1">Edit</a>
+              <button class="btn btn-danger btn-sm" (click)="deleteCustomer(c.id!)">Delete</button>
+            </td>
+          </tr>
+          <tr *ngIf="customers.length === 0">
+            <td colspan="7" class="text-center py-4 text-muted">No customers found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</div>

@@ -1,0 +1,45 @@
+<div class="container">
+  <div class="card shadow">
+  <div class="card-header bg-info text-white">
+    <h4 class="mb-0">Customer Details</h4>
+  </div>
+  <div class="card-body" *ngIf="customer; else loader">
+    <div class="row">
+      <div class="col-md-6">
+        <dl class="row">
+          <dt class="col-sm-4">Full Name</dt>
+          <dd class="col-sm-8">{{ customer.fullName }}</dd>
+          <dt class="col-sm-4">Email</dt>
+          <dd class="col-sm-8">{{ customer.email }}</dd>
+          <dt class="col-sm-4">Phone</dt>
+          <dd class="col-sm-8">{{ customer.phoneNumber }}</dd>
+          <dt class="col-sm-4">Birth Date</dt>
+          <dd class="col-sm-8">{{ customer.birthDate | date:'longDate' }}</dd>
+        </dl>
+      </div>
+      <div class="col-md-6">
+        <dl class="row">
+          <dt class="col-sm-4">Salary</dt>
+          <dd class="col-sm-8">{{ customer.salary | currency }}</dd>
+          <dt class="col-sm-4">Marital Status</dt>
+          <dd class="col-sm-8">{{ customer.maritalStatus ? 'Married' : 'Single' }}</dd>
+          <dt class="col-sm-4">Gender</dt>
+          <dd class="col-sm-8">{{ customer.gender }}</dd>
+          <dt class="col-sm-4">City / Zip</dt>
+          <dd class="col-sm-8">{{ customer.city }} {{ customer.zipCode }}</dd>
+          <dt class="col-sm-4">Address</dt>
+          <dd class="col-sm-8">{{ customer.address }}</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <a routerLink="/customer/edit/{{customer.id}}" class="btn btn-warning me-2">Edit</a>
+      <a routerLink="/customer" class="btn btn-secondary">Back to List</a>
+    </div>
+  </div>
+  <ng-template #loader>
+    <div class="text-center py-5"><div class="spinner-border"></div></div>
+  </ng-template>
+</div>
+</div>
